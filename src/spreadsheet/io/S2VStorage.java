@@ -2,6 +2,7 @@ package spreadsheet.io;
 
 import spreadsheet.Coordinate;
 import spreadsheet.Spreadsheet;
+import spreadsheet.SpreadsheetException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -39,7 +40,12 @@ public final class S2VStorage {
                 if (text.startsWith("=")) {
                     text = text.replace(',', ';');
                 }
-                sheet.setContent(Coordinate.of(j + 1, i + 1), text);
+                Coordinate cell = Coordinate.of(j + 1, i + 1);
+                try {
+                    sheet.setContent(cell, text);
+                } catch (SpreadsheetException e) {
+                    throw new SpreadsheetException("in " + path.getFileName() + ", cell " + cell + ": " + e.getMessage());
+                }
             }
         }
         return sheet;
