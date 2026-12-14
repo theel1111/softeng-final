@@ -44,6 +44,22 @@ class S2VStorageTest {
         }
     }
 
+    @Test
+    void loadingComputesTheValues(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("sheet.s2v");
+        Files.write(file, List.of("=C1+C2;4;1", ";;2", ";TOTAL;=A1+B1"), StandardCharsets.UTF_8);
+        Spreadsheet loaded = S2VStorage.load(file);
+        assertEquals(3, loaded.getNumber("A1"));
+        assertEquals(7, loaded.getNumber("C3"));
+    }
+
+    @Test
+    void fileWithACircularDependencyIsRefused(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("bad.s2v");
+        Files.write(file, List.of("=A2", "=A1"), StandardCharsets.UTF_8);
+        assertThrows(spreadsheet.SpreadsheetException.class, () -> S2VStorage.load(file));
+    }
+
     /** The example spreadsheet from the project PDF. */
     private static Spreadsheet pdfExample() {
         Spreadsheet sheet = new Spreadsheet();

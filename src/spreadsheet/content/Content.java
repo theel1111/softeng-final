@@ -2,7 +2,7 @@ package spreadsheet.content;
 
 /**
  * What a cell holds: a number, a text or a formula.
- * For D2 we only store and show the content as typed; nothing is calculated.
+ * getText() is the content as typed; values are computed by the Spreadsheet.
  */
 public abstract class Content {
 

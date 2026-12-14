@@ -5,5 +5,5 @@ package spreadsheet.formula;
  * It is an interface (not a class) because NumericValue, CellReference and Function
  * are both Operands and Arguments in the domain model, and a Java class can only extend one class.
  */
-public interface Operand {
+public interface Operand extends Expression {
 }

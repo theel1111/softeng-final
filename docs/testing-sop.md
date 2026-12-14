@@ -6,13 +6,13 @@ How we write and run tests in this project.
 
 Not for every class or method, but for every **behaviour**, meaning anything that can be right or wrong.
 
-| Write a test when… | Example in this project |
-|---|---|
-| A method makes a decision or computes something | `Coordinate.columnIndex("AB")` returns 28 |
-| There is a rule from the project PDF | Formulas start with `=`; `;` inside a function is saved as `,` |
-| Input can be invalid | `Coordinate.parse("1A")` throws an error |
-| You fix a bug | First write a test that fails because of the bug, then fix it |
-| Two parts must agree | Saving and then loading gives back the same spreadsheet |
+| Write a test when…                             | Example in this project                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| A method makes a decision or computes something | `Coordinate.columnIndex("AB")` returns 28                          |
+| There is a rule from the project PDF            | Formulas start with `=`; `;` inside a function is saved as `,` |
+| Input can be invalid                            | `Coordinate.parse("1A")` throws an error                           |
+| You fix a bug                                   | First write a test that fails because of the bug, then fix it        |
+| Two parts must agree                            | Saving and then loading gives back the same spreadsheet              |
 
 **Skip** tests for code with no logic: plain getters and setters, empty shell classes (e.g. `Suma` before step 8), and `toString` used only for debugging.
 

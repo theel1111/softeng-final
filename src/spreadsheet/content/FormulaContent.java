@@ -1,40 +1,47 @@
 package spreadsheet.content;
 
-import spreadsheet.formula.Operand;
-import spreadsheet.formula.Operator;
+import spreadsheet.Coordinate;
+import spreadsheet.formula.Expression;
+import spreadsheet.formula.parser.ShuntingYardParser;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * A formula stored in a cell, e.g. "=A1+B1".
- * For D2 only the expression text is kept. The operands and operators
- * (see the domain model) are filled in when formulas are parsed and evaluated (steps 3 and 5).
+ * It keeps the text the user typed (shown and saved to S2V) and the parsed tree used to compute its value.
+ * Parsing happens here, so a formula with a syntax error never reaches a cell.
  */
 public class FormulaContent extends Content {
 
-    private final String expression;
-    private final List<Operand> operands = new ArrayList<>();
-    private final List<Operator> operators = new ArrayList<>();
+    private static final ShuntingYardParser PARSER = new ShuntingYardParser();
 
-    public FormulaContent(String expression) {
-        this.expression = expression;
+    private final String expressionText;
+    private final Expression expression;
+
+    public FormulaContent(String expressionText) {
+        this.expressionText = expressionText;
+        this.expression = PARSER.parse(expressionText);
     }
 
     public String getExpression() {
+        return expressionText;
+    }
+
+    public Expression getTree() {
         return expression;
     }
 
-    public List<Operand> getOperands() {
-        return operands;
-    }
-
-    public List<Operator> getOperators() {
-        return operators;
+    /** The cells this formula reads (a range counts as all its cells). */
+    public Set<Coordinate> references() {
+        Set<Coordinate> refs = new LinkedHashSet<>();
+        expression.collectReferences(refs);
+        return Collections.unmodifiableSet(refs);
     }
 
     @Override
     public String getText() {
-        return expression;
+        return expressionText;
     }
 }
